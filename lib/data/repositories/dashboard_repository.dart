@@ -9,101 +9,127 @@ class DashboardRepository {
 
   final SupabaseService _supabase;
 
-  /// Get dashboard statistics
+  /// Get dashboard statistics from Supabase
   Future<DashboardStats> getStats() async {
-    // In production, this would be an RPC call or aggregated query
-    // For now, return mock data
     try {
-      // Example: Get counts from different tables
-      final productsResponse = await _supabase
+      // Get total and active products
+      final productsAll = await _supabase
           .from('products')
           .select('id, is_active')
           .count(CountOption.exact);
 
-      final clientsResponse = await _supabase
+      final productsActive = await _supabase
+          .from('products')
+          .select('id')
+          .eq('is_active', true)
+          .count(CountOption.exact);
+
+      // Get total and active clients
+      final clientsAll = await _supabase
           .from('clients')
           .select('id, is_active')
           .count(CountOption.exact);
 
-      final usersResponse = await _supabase
-          .from('global_users')
-          .select('id, is_active')
+      final clientsActive = await _supabase
+          .from('clients')
+          .select('id')
+          .eq('is_active', true)
           .count(CountOption.exact);
 
-      final subscriptionsResponse = await _supabase
+      // Get total and active users
+      final usersAll = await _supabase
+          .from('global_users')
+          .select('id')
+          .count(CountOption.exact);
+
+      // Get active subscriptions
+      final subscriptionsActive = await _supabase
           .from('product_subscriptions')
-          .select('id, status')
+          .select('id')
+          .eq('status', 'active')
+          .count(CountOption.exact);
+
+      final subscriptionsAll = await _supabase
+          .from('product_subscriptions')
+          .select('id')
+          .count(CountOption.exact);
+
+      // Get new clients this month
+      final now = DateTime.now();
+      final startOfMonth = DateTime(
+        now.year,
+        now.month,
+        1,
+      ).toUtc().toIso8601String();
+
+      final newClientsMonth = await _supabase
+          .from('clients')
+          .select('id')
+          .gte('created_at', startOfMonth)
+          .count(CountOption.exact);
+
+      // Get new users this month
+      final newUsersMonth = await _supabase
+          .from('global_users')
+          .select('id')
+          .gte('created_at', startOfMonth)
           .count(CountOption.exact);
 
       return DashboardStats(
-        totalProducts: productsResponse.count,
-        totalClients: clientsResponse.count,
-        totalUsers: usersResponse.count,
-        totalSubscriptions: subscriptionsResponse.count,
+        totalProducts: productsAll.count,
+        activeProducts: productsActive.count,
+        totalClients: clientsAll.count,
+        activeClients: clientsActive.count,
+        totalUsers: usersAll.count,
+        activeUsers: usersAll.count,
+        totalSubscriptions: subscriptionsAll.count,
+        activeSubscriptions: subscriptionsActive.count,
+        monthlyRevenue: 0, // Will be calculated from actual transaction data
+        revenueGrowth: 0,
+        newClientsThisMonth: newClientsMonth.count,
+        newUsersThisMonth: newUsersMonth.count,
       );
     } catch (e) {
-      // Return mock data if tables don't exist yet
-      return const DashboardStats(
-        totalProducts: 5,
-        activeProducts: 4,
-        totalClients: 25,
-        activeClients: 22,
-        totalUsers: 150,
-        activeUsers: 130,
-        totalSubscriptions: 45,
-        activeSubscriptions: 40,
-        monthlyRevenue: 15000000,
-        revenueGrowth: 12.5,
-        newClientsThisMonth: 5,
-        newUsersThisMonth: 15,
-      );
+      print('Error fetching dashboard stats: $e');
+      rethrow;
     }
   }
 
-  /// Get recent activity
+  /// Get recent activity from audit logs
   Future<List<RecentActivity>> getRecentActivity({int limit = 10}) async {
     try {
-      final response = await _supabase
+      // Access Supabase client directly to specify schema
+      final response = await _supabase.client
+          .schema('sms_gateway')
           .from('audit_logs')
           .select()
-          .order('timestamp', ascending: false)
+          .order('created_at', ascending: false)
           .limit(limit);
 
-      return (response as List)
-          .map((e) => RecentActivity.fromJson(e as Map<String, dynamic>))
-          .toList();
+      if (response.isEmpty) {
+        // If no audit logs, return empty list
+        return [];
+      }
+
+      return (response as List).map((e) {
+        final json = e as Map<String, dynamic>;
+        return RecentActivity(
+          id: json['id'] as String? ?? '',
+          type: json['action'] as String? ?? 'unknown',
+          description:
+              '${json['action'] ?? 'Unknown'} on ${json['table_name'] ?? 'record'}',
+          timestamp: json['created_at'] != null
+              ? DateTime.parse(json['created_at'] as String).toLocal()
+              : DateTime.now(),
+          userId: json['user_id'] as String?,
+          entityId: json['record_id'] as String?,
+          entityType: json['table_name'] as String?,
+        );
+      }).toList();
     } catch (e) {
-      // Return mock data if table doesn't exist yet
-      return [
-        RecentActivity(
-          id: '1',
-          type: 'client_created',
-          description: 'New client "ABC Corp" was created',
-          timestamp: DateTime.now().subtract(const Duration(hours: 1)),
-          userName: 'Admin',
-        ),
-        RecentActivity(
-          id: '2',
-          type: 'user_login',
-          description: 'User logged in successfully',
-          timestamp: DateTime.now().subtract(const Duration(hours: 2)),
-          userName: 'John Doe',
-        ),
-        RecentActivity(
-          id: '3',
-          type: 'subscription_renewed',
-          description: 'Subscription renewed for "XYZ Ltd"',
-          timestamp: DateTime.now().subtract(const Duration(hours: 5)),
-          userName: 'System',
-        ),
-        RecentActivity(
-          id: '4',
-          type: 'product_activated',
-          description: 'Product "SmartMenu" was activated',
-          timestamp: DateTime.now().subtract(const Duration(days: 1)),
-          userName: 'Admin',
-        ),
-      ];
+      print('Error fetching recent activity: $e');
+      // Return empty list instead of crashing
+      return [];
     }
   }
 }

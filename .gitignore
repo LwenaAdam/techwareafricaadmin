@@ -1,8 +1,14 @@
+# ============================================================================
+# FLUTTER & DART
+# ============================================================================
+
 # Miscellaneous
 *.class
 *.log
 *.pyc
 *.swp
+*.swo
+*~
 .DS_Store
 .atom/
 .build/
@@ -12,26 +18,27 @@
 .swiftpm/
 migrate_working_dir/
 
-# IntelliJ related
+# IDE
 *.iml
 *.ipr
 *.iws
 .idea/
-
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+.vscode/
+*.swp
+*.swo
+*~
 
 # Flutter/Dart/Pub related
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
+.flutter-plugins
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
 /build/
 /coverage/
+pubspec.lock
 
 # Symbolication related
 app.*.symbols
@@ -39,7 +46,191 @@ app.*.symbols
 # Obfuscation related
 app.*.map.json
 
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release
+# iOS/macOS
+**/ios/**/*.mode1v3
+**/ios/**/*.mode2v3
+**/ios/**/*.moved-aside
+**/ios/**/*.pbxuser
+**/ios/**/*.perspectivev3
+**/ios/**/*sync/
+**/ios/**/.sconsign.dblite
+**/ios/**/.tags*
+**/ios/**/.vscode/*
+!**/ios/**/.vscode/settings.json
+!**/ios/**/.vscode/launch.json
+!**/ios/**/.vscode/extensions.json
+**/ios/**/Flutter/Flutter.framework
+**/ios/**/Flutter/Flutter.podspec
+**/ios/Pods
+**/ios/Flutter/flutter_export_environment.sh
+**/macos/Flutter/GeneratedPluginRegistrant.swift
+**/macos/Pods
+**/macos/Flutter/flutter_export_environment.sh
+
+# Android
+**/android/app/debug
+**/android/app/profile
+**/android/app/release
+**/android/.gradle
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/gradle-wrapper.jar
+**/android/gradle-wrapper.properties
+**/android/local.properties
+.android/
+android/key.properties
+
+# Web
+web/index.html.bak
+
+# Windows
+windows/flutter/generated_plugins.cmake
+windows/flutter/generated_plugin_registrant.cc
+windows/flutter/generated_plugin_registrant.h
+windows/flutter/generated_plugins.cmake
+windows/flutter/flutter_windows.dll
+
+# Linux
+linux/flutter/generated_plugins.cmake
+linux/flutter/generated_plugin_registrant.cc
+linux/flutter/generated_plugin_registrant.h
+linux/flutter/generated_plugins.cmake
+
+# ============================================================================
+# SUPABASE
+# ============================================================================
+
+# Supabase local environment
+.env
+.env.local
+.env.*.local
+supabase/.branches/
+supabase/.temp/
+supabase/functions/.deno/
+supabase/functions/node_modules/
+supabase/seed.sql
+
+# Supabase PostgreSQL
+supabase/postgres_data/
+
+# ============================================================================
+# BUILD ARTIFACTS & GENERATED CODE
+# ============================================================================
+
+# Freezed generated files (should be committed, but list for reference)
+# lib/**/*.freezed.dart
+# lib/**/*.g.dart
+
+# Build artifacts
+build/
+dist/
+.dart_tool/
+.packages
+**/.packages
+
+# ============================================================================
+# ENVIRONMENT & SECRETS
+# ============================================================================
+
+# Environment variables
+.env
+.env.local
+.env.production.local
+.env.development.local
+.env.test.local
+
+# API Keys & Secrets (NEVER commit these)
+**/*.key
+**/*.pem
+**/*.p8
+**/*.p12
+*.jks
+*.keystore
+google-services.json
+
+# ============================================================================
+# OS & EDITOR
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+*.dSYM/
+*.su
+*.su.lock
+
+# Linux
+.nfs*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.vscode/launch.json.user
+
+# IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Emacs
+*~
+*.swp
+*.swo
+\#*\#
+.\#*
+
+# ============================================================================
+# GENERATED FILES (Safe to regenerate)
+# ============================================================================
+
+# Build outputs
+.dart_tool/
+build/
+dist/
+
+# iOS
+**/iOS
+**/ios/Pods
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/generated.xcconfig
+**/ios/Runner/GeneratedPluginRegistrant.*
+
+# Android
+**/android/.gradle
+**/android/build
+**/android/gradlew
+**/android/gradlew.bat
+**/android/gradle-wrapper.jar
+
+# Coverage
+coverage/
+lcov.info
+
+# ============================================================================
+# OPTIONAL: Keep these if you want version control
+# ============================================================================
+
+# Uncomment if you want to commit lock files
+# pubspec.lock
+# yarn.lock
+# package-lock.json
+
+# Uncomment if you want to commit IDE settings
+# .vscode/
+# .idea/
+
