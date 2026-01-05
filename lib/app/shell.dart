@@ -73,6 +73,19 @@ const List<NavItem> _navItems = [
     permission: Permissions.analyticsView,
   ),
   NavItem(
+    label: 'Audit Logs',
+    icon: Icons.history_outlined,
+    selectedIcon: Icons.history,
+    route: Routes.auditLogs,
+    permission: Permissions.logsView,
+  ),
+  NavItem(
+    label: 'Notifications',
+    icon: Icons.notifications_outlined,
+    selectedIcon: Icons.notifications,
+    route: Routes.notifications,
+  ),
+  NavItem(
     label: 'Settings',
     icon: Icons.settings_outlined,
     selectedIcon: Icons.settings,

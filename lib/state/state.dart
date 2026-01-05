@@ -1,5 +1,8 @@
+export 'analytics_provider.dart';
+export 'audit_log_provider.dart';
 export 'auth_provider.dart';
 export 'client_provider.dart';
+export 'notification_provider.dart';
 export 'permissions_provider.dart';
 export 'product_provider.dart';
 export 'subscription_provider.dart';

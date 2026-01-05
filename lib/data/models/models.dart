@@ -1,6 +1,9 @@
+export 'analytics_model.dart';
+export 'audit_log_model.dart';
 export 'auth_state.dart';
 export 'client_model.dart';
 export 'dashboard_stats.dart';
+export 'notification_model.dart';
 export 'product_model.dart';
 export 'subscription_model.dart';
 export 'user_model.dart';

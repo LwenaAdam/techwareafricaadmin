@@ -1,5 +1,9 @@
+export 'analytics_repository.dart';
+export 'audit_log_repository.dart';
 export 'auth_repository.dart';
 export 'client_repository.dart';
 export 'dashboard_repository.dart';
+export 'notification_repository.dart';
 export 'product_repository.dart';
 export 'subscription_repository.dart';
+export 'user_repository.dart';

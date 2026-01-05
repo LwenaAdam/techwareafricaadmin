@@ -10,6 +10,8 @@ import 'package:techwareafricaadimn/features/clients/presentation/clients_page.d
 import 'package:techwareafricaadimn/features/users/presentation/users_page.dart';
 import 'package:techwareafricaadimn/features/subscriptions/presentation/subscriptions_page.dart';
 import 'package:techwareafricaadimn/features/analytics/presentation/analytics_page.dart';
+import 'package:techwareafricaadimn/features/audit_logs/presentation/audit_logs_page.dart';
+import 'package:techwareafricaadimn/features/notifications/presentation/notifications_page.dart';
 import 'package:techwareafricaadimn/features/settings/presentation/settings_page.dart';
 import 'package:techwareafricaadimn/state/auth_provider.dart';
 import 'package:techwareafricaadimn/data/models/auth_state.dart';
@@ -26,6 +28,8 @@ class Routes {
   static const String users = '/users';
   static const String subscriptions = '/subscriptions';
   static const String analytics = '/analytics';
+  static const String auditLogs = '/audit-logs';
+  static const String notifications = '/notifications';
   static const String settings = '/settings';
 }
 
@@ -112,6 +116,18 @@ final routerProvider = Provider<GoRouter>((ref) {
             name: 'analytics',
             pageBuilder: (context, state) =>
                 const NoTransitionPage(child: AnalyticsPage()),
+          ),
+          GoRoute(
+            path: Routes.auditLogs,
+            name: 'auditLogs',
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: AuditLogsPage()),
+          ),
+          GoRoute(
+            path: Routes.notifications,
+            name: 'notifications',
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: NotificationsPage()),
           ),
           GoRoute(
             path: Routes.settings,
