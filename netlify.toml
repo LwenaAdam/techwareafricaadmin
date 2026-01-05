@@ -1,5 +1,5 @@
 [build]
-  command = "flutter build web --release"
+  command = "bash ./scripts/netlify-build.sh"
   publish = "build/web"
   functions = "netlify/functions"
 
