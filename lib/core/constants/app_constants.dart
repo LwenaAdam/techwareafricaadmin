@@ -10,21 +10,27 @@ class AppConstants {
   static const String companyName = 'Lwena TechWareAfrica';
 
   // =========================
-  // Supabase LOCAL Configuration
+  // Supabase PRODUCTION Configuration
   // =========================
-  /// Supabase local project URL
-  static const String supabaseUrl = 'http://127.0.0.1:54321';
+  /// Supabase production project URL
+  static const String supabaseUrl = String.fromEnvironment(
+    'SUPABASE_URL',
+    defaultValue: 'https://kzjgdeqfmxkmpmadtbpb.supabase.co',
+  );
 
-  /// Supabase local anon (publishable) key
-  static const String supabaseAnonKey =
-      'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH';
+  /// Supabase production anon (publishable) key
+  static const String supabaseAnonKey = String.fromEnvironment(
+    'SUPABASE_ANON_KEY',
+    defaultValue:
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6amdkZXFmbXhrbXBtYWR0YnBiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDkyOTk3NjQsImV4cCI6MjA2NDg3NTc2NH0.NTEzbvVCQ_vNTJPS5bFPSOm5XNRjUrFpSUPEWQDm434',
+  );
 
   /// (Optional) Service role key – DO NOT use on client apps
   static const String supabaseServiceRoleKey =
-      'sb_secret_N7UND0UgjKTVK-Uodkm0Hg_xSvEMPvz';
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6amdkZXFmbXhrbXBtYWR0YnBiIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc0OTI5OTc2NCwiZXhwIjoyMDY0ODc1NzY0fQ.qSYxP0YdMYjxEepJgDKZZfMXhNz_8p0TvT8xfN1N3Vc';
 
   // =========================
-  // Supabase Local APIs
+  // Supabase APIs
   // =========================
   static const String restUrl = '$supabaseUrl/rest/v1';
   static const String graphqlUrl = '$supabaseUrl/graphql/v1';
@@ -32,22 +38,13 @@ class AppConstants {
   static const String storageUrl = '$supabaseUrl/storage/v1';
 
   // =========================
-  // Local Database (Docker)
+  // LOCAL DEVELOPMENT (Commented out - switch if needed)
   // =========================
-  static const String databaseUrl =
-      'postgresql://postgres:postgres@127.0.0.1:54322/postgres';
-
-  // =========================
-  // Storage (Local S3)
-  // =========================
-  static const String storageS3Url =
-      'http://127.0.0.1:54321/storage/v1/s3';
-
-  static const String storageAccessKey =
-      '625729a08b95bf1b7ff351a663f3a23c';
-
-  static const String storageSecretKey =
-      '850181e4652dd023b7a98c58ae0d2d34bd487ee0cc3254aed6eda37307425907';
+  // static const String supabaseUrl = 'http://127.0.0.1:54321';
+  // static const String supabaseAnonKey =
+  //     'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH';
+  // static const String supabaseServiceRoleKey =
+  //     'sb_secret_N7UND0UgjKTVK-Uodkm0Hg_xSvEMPvz';
 
   static const String storageRegion = 'local';
 
