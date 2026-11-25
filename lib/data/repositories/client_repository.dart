@@ -20,9 +20,68 @@ class ClientRepository {
 
       final response = await query.order('created_at', ascending: false);
 
-      return (response as List)
+      final clientList = (response as List<dynamic>)
           .map((e) => ClientModel.fromJson(e as Map<String, dynamic>))
           .toList();
+
+      // Also merge any SMS Gateway tenants so all product clients appear seamlessly
+      try {
+        final existingEmails = clientList
+            .map((c) => c.email?.toLowerCase())
+            .whereType<String>()
+            .toSet();
+        final existingIds = clientList.map((c) => c.id).toSet();
+
+        final tenants = await _supabase.client
+            .schema('sms_gateway')
+            .from('tenants')
+            .select();
+
+        for (final t in (tenants as List<dynamic>)) {
+          final tMap = t as Map<String, dynamic>;
+          final tenantId = tMap['id'] as String;
+          final clientId = tMap['client_id'] as String? ?? tenantId;
+
+          if (existingIds.contains(clientId)) continue;
+
+          String? email;
+          String? phone;
+          try {
+            final u = await _supabase.client
+                .schema('sms_gateway')
+                .from('users')
+                .select('email, phone_number')
+                .eq('tenant_id', tenantId)
+                .maybeSingle();
+            if (u != null) {
+              email = u['email'] as String?;
+              phone = u['phone_number'] as String?;
+            }
+          } catch (_) {}
+
+          if (email != null && existingEmails.contains(email.toLowerCase())) {
+            continue;
+          }
+
+          clientList.add(ClientModel(
+            id: clientId,
+            name: tMap['name'] as String? ?? 'SMS Client',
+            slug: tMap['slug'] as String? ?? 'sms-client',
+            ownerId: tenantId,
+            email: email,
+            phone: phone,
+            isActive: tMap['status'] == 'active',
+            createdAt: tMap['created_at'] != null
+                ? DateTime.tryParse(tMap['created_at'] as String) ?? DateTime.now()
+                : DateTime.now(),
+            updatedAt: tMap['updated_at'] != null
+                ? DateTime.tryParse(tMap['updated_at'] as String) ?? DateTime.now()
+                : DateTime.now(),
+          ));
+        }
+      } catch (_) {}
+
+      return clientList;
     } catch (e) {
       print('Error fetching clients: $e');
       rethrow;
