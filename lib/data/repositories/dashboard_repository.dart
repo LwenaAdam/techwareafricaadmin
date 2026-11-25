@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:techwareafricaadimn/data/models/dashboard_stats.dart';
 import 'package:techwareafricaadimn/data/services/supabase_service.dart';
@@ -74,6 +75,46 @@ class DashboardRepository {
           .gte('created_at', startOfMonth)
           .count(CountOption.exact);
 
+      // Calculate actual revenue and growth from sms_gateway.payments
+      var monthlyRevenue = 0.0;
+      var previousMonthRevenue = 0.0;
+      try {
+        final payments = await _supabase.client
+            .schema('sms_gateway')
+            .from('payments')
+            .select('amount, status, created_at')
+            .eq('status', 'completed');
+
+        final prevMonthStart = DateTime(now.year, now.month - 1);
+        final currentMonthStart = DateTime(now.year, now.month);
+
+        for (final p in (payments as List<dynamic>)) {
+          final pMap = p as Map<String, dynamic>;
+          final amt = (pMap['amount'] as num?)?.toDouble() ?? 0.0;
+          final createdStr = pMap['created_at'] as String?;
+          final createdAt = createdStr != null ? DateTime.tryParse(createdStr) : null;
+
+          if (createdAt != null) {
+            if (createdAt.isAfter(currentMonthStart)) {
+              monthlyRevenue += amt;
+            } else if (createdAt.isAfter(prevMonthStart) &&
+                createdAt.isBefore(currentMonthStart)) {
+              previousMonthRevenue += amt;
+            }
+          } else {
+            monthlyRevenue += amt;
+          }
+        }
+      } catch (e) {
+        debugPrint('Error calculating revenue: $e');
+      }
+
+      var revenueGrowth = 0.0;
+      if (previousMonthRevenue > 0) {
+        revenueGrowth =
+            ((monthlyRevenue - previousMonthRevenue) / previousMonthRevenue) * 100;
+      }
+
       return DashboardStats(
         totalProducts: productsAll.count,
         activeProducts: productsActive.count,
@@ -83,8 +124,8 @@ class DashboardRepository {
         activeUsers: usersAll.count,
         totalSubscriptions: subscriptionsAll.count,
         activeSubscriptions: subscriptionsActive.count,
-        monthlyRevenue: 0, // Will be calculated from actual transaction data
-        revenueGrowth: 0,
+        monthlyRevenue: monthlyRevenue,
+        revenueGrowth: revenueGrowth,
         newClientsThisMonth: newClientsMonth.count,
         newUsersThisMonth: newUsersMonth.count,
       );

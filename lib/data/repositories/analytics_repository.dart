@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:techwareafricaadimn/data/models/analytics_model.dart';
 import 'package:techwareafricaadimn/data/services/supabase_service.dart';
 
@@ -193,6 +194,30 @@ class AnalyticsRepository {
           revenueByProduct[productName] =
               (revenueByProduct[productName] ?? 0) + price;
         }
+      }
+
+      // Incorporate actual completed payment transactions from sms_gateway.payments
+      try {
+        final paymentRes = await _supabase.client
+            .schema('sms_gateway')
+            .from('payments')
+            .select('amount, plan_name, created_at, status')
+            .eq('status', 'completed')
+            .gte('created_at', fromDate.toIso8601String())
+            .lte('created_at', toDate.toIso8601String());
+
+        for (final p in (paymentRes as List<dynamic>)) {
+          final pMap = p as Map<String, dynamic>;
+          final amt = (pMap['amount'] as num?)?.toDouble() ?? 0.0;
+          final plan = (pMap['plan_name'] as String? ?? 'basic').toLowerCase();
+
+          totalRevenue += amt;
+          revenueByPlan[plan] = (revenueByPlan[plan] ?? 0) + amt;
+          revenueByProduct['SMS Gateway Pro'] =
+              (revenueByProduct['SMS Gateway Pro'] ?? 0) + amt;
+        }
+      } catch (e) {
+        debugPrint('Error loading payments for analytics: $e');
       }
 
       // Generate revenue trend data points
