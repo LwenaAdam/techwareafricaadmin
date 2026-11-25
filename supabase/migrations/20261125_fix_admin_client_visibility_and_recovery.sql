@@ -186,9 +186,13 @@ BEGIN
       VALUES (v_user.user_id, v_tenant_id, 'owner')
       ON CONFLICT DO NOTHING;
 
-      INSERT INTO sms_gateway.tenant_settings (tenant_id, default_sms_channel, daily_sms_quota, monthly_sms_quota, plan_type, enable_bulk_sms)
-      VALUES (v_tenant_id, 'swalaSMS', 100, 1000, 'basic', true)
-      ON CONFLICT (tenant_id) DO NOTHING;
+      BEGIN
+        INSERT INTO sms_gateway.tenant_settings (tenant_id, default_sms_channel, daily_sms_quota, monthly_sms_quota, plan_type, enable_bulk_sms)
+        VALUES (v_tenant_id, 'thisPhone', 100, 1000, 'basic', true)
+        ON CONFLICT (tenant_id) DO NOTHING;
+      EXCEPTION WHEN OTHERS THEN
+        NULL;
+      END;
     END IF;
 
     -- 5. Ensure product access & subscriptions exist
