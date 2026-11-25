@@ -57,7 +57,7 @@ class StatCard extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color:
-                            (trendUp == true
+                            (trendUp ?? false
                                     ? AppColors.success
                                     : AppColors.error)
                                 .withValues(alpha: 0.1),
@@ -67,11 +67,11 @@ class StatCard extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
-                            trendUp == true
+                            trendUp ?? false
                                 ? Icons.trending_up
                                 : Icons.trending_down,
                             size: 14,
-                            color: trendUp == true
+                            color: trendUp ?? false
                                 ? AppColors.success
                                 : AppColors.error,
                           ),
@@ -81,7 +81,7 @@ class StatCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: trendUp == true
+                              color: trendUp ?? false
                                   ? AppColors.success
                                   : AppColors.error,
                             ),

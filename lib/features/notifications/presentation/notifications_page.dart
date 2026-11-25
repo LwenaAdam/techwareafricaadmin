@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:techwareafricaadimn/core/constants/app_colors.dart';
-import 'package:techwareafricaadimn/core/widgets/cards.dart';
 import 'package:techwareafricaadimn/core/widgets/common.dart';
 import 'package:techwareafricaadimn/core/widgets/empty_states.dart';
 import 'package:techwareafricaadimn/data/models/notification_model.dart';
@@ -92,7 +91,7 @@ class NotificationsPage extends ConsumerWidget {
                       icon: Icons.notifications_none,
                       title: 'No Notifications',
                       message:
-                          'You\'re all caught up! New notifications will appear here.',
+                          "You're all caught up! New notifications will appear here.",
                     );
                   }
 
@@ -132,7 +131,7 @@ class NotificationsPage extends ConsumerWidget {
   Map<String, List<NotificationModel>> _groupByDate(
     List<NotificationModel> notifications,
   ) {
-    final Map<String, List<NotificationModel>> grouped = {};
+    final grouped = <String, List<NotificationModel>>{};
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final yesterday = today.subtract(const Duration(days: 1));
@@ -162,7 +161,7 @@ class NotificationsPage extends ConsumerWidget {
   }
 
   void _showPreferencesDialog(BuildContext context, WidgetRef ref) {
-    showDialog(
+    showDialog<void>(
       context: context,
       builder: (context) => const _PreferencesDialog(),
     );
@@ -171,12 +170,6 @@ class NotificationsPage extends ConsumerWidget {
 
 /// Notification group widget
 class _NotificationGroup extends StatelessWidget {
-  final String date;
-  final List<NotificationModel> notifications;
-  final Function(String) onMarkAsRead;
-  final Function(String) onDismiss;
-  final Function(String?) onAction;
-
   const _NotificationGroup({
     required this.date,
     required this.notifications,
@@ -184,6 +177,12 @@ class _NotificationGroup extends StatelessWidget {
     required this.onDismiss,
     required this.onAction,
   });
+
+  final String date;
+  final List<NotificationModel> notifications;
+  final void Function(String) onMarkAsRead;
+  final void Function(String) onDismiss;
+  final void Function(String?) onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -216,17 +215,17 @@ class _NotificationGroup extends StatelessWidget {
 
 /// Notification card widget
 class _NotificationCard extends StatelessWidget {
-  final NotificationModel notification;
-  final VoidCallback onMarkAsRead;
-  final VoidCallback onDismiss;
-  final VoidCallback onAction;
-
   const _NotificationCard({
     required this.notification,
     required this.onMarkAsRead,
     required this.onDismiss,
     required this.onAction,
   });
+
+  final NotificationModel notification;
+  final VoidCallback onMarkAsRead;
+  final VoidCallback onDismiss;
+  final VoidCallback onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -398,15 +397,15 @@ class _NotificationCard extends StatelessWidget {
 }
 
 class _NotificationColors {
-  final Color background;
-  final Color foreground;
-  final IconData icon;
-
   const _NotificationColors({
     required this.background,
     required this.foreground,
     required this.icon,
   });
+
+  final Color background;
+  final Color foreground;
+  final IconData icon;
 }
 
 /// Notification preferences dialog

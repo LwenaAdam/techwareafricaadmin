@@ -52,7 +52,6 @@ class ClientRepository {
       final startOfMonth = DateTime(
         now.year,
         now.month,
-        1,
       ).toUtc().toIso8601String();
 
       final response = await _supabase

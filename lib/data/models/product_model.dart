@@ -9,10 +9,8 @@ class ProductModel with _$ProductModel {
     required String id,
     required String name,
     @JsonKey(name: 'schema_name') required String schemaName,
-    String? description,
+    @JsonKey(name: 'created_at') required DateTime createdAt, @JsonKey(name: 'updated_at') required DateTime updatedAt, String? description,
     @Default(true) bool isActive,
-    @JsonKey(name: 'created_at') required DateTime createdAt,
-    @JsonKey(name: 'updated_at') required DateTime updatedAt,
     Map<String, dynamic>? metadata,
   }) = _ProductModel;
 

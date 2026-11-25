@@ -156,8 +156,8 @@ class AnalyticsRepository {
 
       // Calculate revenue based on plan types
       double totalRevenue = 0;
-      final Map<String, double> revenueByProduct = {};
-      final Map<String, double> revenueByPlan = {
+      final revenueByProduct = <String, double>{};
+      final revenueByPlan = <String, double>{
         'basic': 0,
         'standard': 0,
         'premium': 0,
@@ -206,8 +206,8 @@ class AnalyticsRepository {
 
       // Calculate month-over-month growth
       final now = DateTime.now();
-      final currentMonthStart = DateTime(now.year, now.month, 1);
-      final previousMonthStart = DateTime(now.year, now.month - 1, 1);
+      final currentMonthStart = DateTime(now.year, now.month);
+      final previousMonthStart = DateTime(now.year, now.month - 1);
 
       double currentMonthRevenue = 0;
       double previousMonthRevenue = 0;
@@ -238,7 +238,7 @@ class AnalyticsRepository {
         totalRevenue: totalRevenue,
         currentMonthRevenue: currentMonthRevenue,
         previousMonthRevenue: previousMonthRevenue,
-        growthPercent: growthPercent.toDouble(),
+        growthPercent: growthPercent,
         revenueByProduct: revenueByProduct,
         revenueByPlan: revenueByPlan,
       );
@@ -262,7 +262,7 @@ class AnalyticsRepository {
           .from('product_subscriptions')
           .select('id, product_id, status, plan_type');
 
-      final List<ProductUsageStats> stats = [];
+      final stats = <ProductUsageStats>[];
 
       const planPrices = {
         'basic': 29.0,
@@ -368,7 +368,7 @@ class AnalyticsRepository {
     List<dynamic> data,
     AnalyticsPeriod period,
   ) {
-    final Map<String, int> grouped = {};
+    final grouped = <String, int>{};
 
     for (final item in data) {
       final itemMap = item as Map<String, dynamic>;
@@ -379,7 +379,7 @@ class AnalyticsRepository {
 
     // Sort and convert to data points
     final sortedKeys = grouped.keys.toList()..sort();
-    int cumulative = 0;
+    var cumulative = 0;
 
     return sortedKeys.map((key) {
       cumulative += grouped[key]!;
@@ -414,16 +414,16 @@ class AnalyticsRepository {
         return DateTime.parse(key);
       case AnalyticsPeriod.week:
         final parts = key.split('-');
-        return DateTime(int.parse(parts[0]), int.parse(parts[1]), 1);
+        return DateTime(int.parse(parts[0]), int.parse(parts[1]));
       case AnalyticsPeriod.month:
         final parts = key.split('-');
-        return DateTime(int.parse(parts[0]), int.parse(parts[1]), 1);
+        return DateTime(int.parse(parts[0]), int.parse(parts[1]));
       case AnalyticsPeriod.quarter:
         final parts = key.split('-Q');
         final quarter = int.parse(parts[1]);
-        return DateTime(int.parse(parts[0]), (quarter - 1) * 3 + 1, 1);
+        return DateTime(int.parse(parts[0]), (quarter - 1) * 3 + 1);
       case AnalyticsPeriod.year:
-        return DateTime(int.parse(key), 1, 1);
+        return DateTime(int.parse(key));
     }
   }
 
@@ -442,7 +442,7 @@ class AnalyticsRepository {
     DateTime toDate,
     AnalyticsPeriod period,
   ) {
-    final List<DateTime> points = [];
+    final points = <DateTime>[];
     var current = fromDate;
 
     while (current.isBefore(toDate) || current.isAtSameMomentAs(toDate)) {

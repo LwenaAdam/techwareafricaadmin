@@ -16,17 +16,17 @@ final analyticsPeriodProvider = StateProvider<AnalyticsPeriod>((ref) {
 final analyticsDateRangeProvider = StateProvider<DateTimeRange>((ref) {
   final now = DateTime.now();
   return DateTimeRange(
-    start: DateTime(now.year, now.month - 6, 1), // Last 6 months
+    start: DateTime(now.year, now.month - 6), // Last 6 months
     end: now,
   );
 });
 
 /// Date time range class
 class DateTimeRange {
+  const DateTimeRange({required this.start, required this.end});
+
   final DateTime start;
   final DateTime end;
-
-  const DateTimeRange({required this.start, required this.end});
 }
 
 /// Growth analytics provider
@@ -96,13 +96,13 @@ final analyticsSummaryProvider = FutureProvider<AnalyticsSummary>((ref) async {
 
 /// Analytics notifier for managing analytics state
 class AnalyticsNotifier extends StateNotifier<AsyncValue<AnalyticsSummary>> {
-  final AnalyticsRepository _repository;
-  final Ref _ref;
-
   AnalyticsNotifier(this._repository, this._ref)
     : super(const AsyncValue.loading()) {
     loadAnalytics();
   }
+
+  final AnalyticsRepository _repository;
+  final Ref _ref;
 
   Future<void> loadAnalytics() async {
     state = const AsyncValue.loading();

@@ -72,7 +72,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           // Left side - Branding (desktop only)
           if (isDesktop)
             Expanded(
-              child: Container(
+              child: ColoredBox(
                 color: AppColors.primary,
                 child: Center(
                   child: Column(

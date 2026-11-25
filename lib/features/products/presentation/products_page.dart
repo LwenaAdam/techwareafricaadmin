@@ -1,6 +1,6 @@
+import 'package:data_table_2/data_table_2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:data_table_2/data_table_2.dart';
 import 'package:techwareafricaadimn/core/widgets/common.dart';
 import 'package:techwareafricaadimn/core/widgets/empty_states.dart';
 import 'package:techwareafricaadimn/data/models/models.dart';
@@ -149,17 +149,17 @@ class _ProductsPageState extends ConsumerState<ProductsPage> {
                       ),
                       columns: const [
                         DataColumn2(label: Text('Name'), size: ColumnSize.L),
-                        DataColumn2(label: Text('Schema'), size: ColumnSize.M),
+                        DataColumn2(label: Text('Schema')),
                         DataColumn2(
                           label: Text('Description'),
                           size: ColumnSize.L,
                         ),
                         DataColumn2(label: Text('Status'), size: ColumnSize.S),
-                        DataColumn2(label: Text('Created'), size: ColumnSize.M),
+                        DataColumn2(label: Text('Created')),
                         DataColumn2(
                           label: Text('Actions'),
                           size: ColumnSize.S,
-                          fixedWidth: 120,
+                          fixedWidth: 140,
                         ),
                       ],
                       rows: filteredProducts
@@ -237,6 +237,12 @@ class _ProductsPageState extends ConsumerState<ProductsPage> {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       IconButton(
+                                        visualDensity: VisualDensity.compact,
+                                        padding: EdgeInsets.zero,
+                                        constraints: const BoxConstraints(
+                                          minWidth: 36,
+                                          minHeight: 36,
+                                        ),
                                         icon: const Icon(
                                           Icons.edit_outlined,
                                           size: 20,
@@ -249,6 +255,12 @@ class _ProductsPageState extends ConsumerState<ProductsPage> {
                                         ),
                                       ),
                                       IconButton(
+                                        visualDensity: VisualDensity.compact,
+                                        padding: EdgeInsets.zero,
+                                        constraints: const BoxConstraints(
+                                          minWidth: 36,
+                                          minHeight: 36,
+                                        ),
                                         icon: Icon(
                                           product.isActive
                                               ? Icons.toggle_on
@@ -267,6 +279,12 @@ class _ProductsPageState extends ConsumerState<ProductsPage> {
                                         ),
                                       ),
                                       IconButton(
+                                        visualDensity: VisualDensity.compact,
+                                        padding: EdgeInsets.zero,
+                                        constraints: const BoxConstraints(
+                                          minWidth: 36,
+                                          minHeight: 36,
+                                        ),
                                         icon: Icon(
                                           Icons.delete_outline,
                                           size: 20,
@@ -348,7 +366,7 @@ class _ProductsPageState extends ConsumerState<ProductsPage> {
     final nameController = TextEditingController();
     final schemaController = TextEditingController();
     final descriptionController = TextEditingController();
-    bool isActive = true;
+    var isActive = true;
 
     final result = await showDialog<bool>(
       context: context,
@@ -426,7 +444,7 @@ class _ProductsPageState extends ConsumerState<ProductsPage> {
       ),
     );
 
-    if (result == true && mounted) {
+    if ((result ?? false) && mounted) {
       if (nameController.text.isEmpty || schemaController.text.isEmpty) {
         _showSnackBar('Name and Schema are required', isError: true);
         return;
@@ -462,7 +480,7 @@ class _ProductsPageState extends ConsumerState<ProductsPage> {
     final descriptionController = TextEditingController(
       text: product.description,
     );
-    bool isActive = product.isActive;
+    var isActive = product.isActive;
 
     final result = await showDialog<bool>(
       context: context,
@@ -537,7 +555,7 @@ class _ProductsPageState extends ConsumerState<ProductsPage> {
       ),
     );
 
-    if (result == true && mounted) {
+    if ((result ?? false) && mounted) {
       final updated = await notifier.updateProduct(
         id: product.id,
         name: nameController.text != product.name ? nameController.text : null,
@@ -638,7 +656,7 @@ class _ProductsPageState extends ConsumerState<ProductsPage> {
       ),
     );
 
-    if (result == true && mounted) {
+    if ((result ?? false) && mounted) {
       final success = await notifier.deleteProduct(product.id);
 
       if (success) {

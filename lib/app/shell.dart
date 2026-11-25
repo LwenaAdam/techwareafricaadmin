@@ -66,6 +66,13 @@ const List<NavItem> _navItems = [
     permission: Permissions.subscriptionsView,
   ),
   NavItem(
+    label: 'SMS Gateway',
+    icon: Icons.sms_outlined,
+    selectedIcon: Icons.sms,
+    route: Routes.smsGateway,
+    permission: Permissions.smsGatewayView,
+  ),
+  NavItem(
     label: 'Analytics',
     icon: Icons.analytics_outlined,
     selectedIcon: Icons.analytics,
@@ -109,7 +116,7 @@ class _AppShellState extends ConsumerState<AppShell> {
 
   int _getSelectedIndex(String location) {
     final items = _getAccessibleNavItems();
-    for (int i = 0; i < items.length; i++) {
+    for (var i = 0; i < items.length; i++) {
       if (location == items[i].route ||
           (items[i].route != '/' && location.startsWith(items[i].route))) {
         return i;
@@ -155,7 +162,7 @@ class _AppShellState extends ConsumerState<AppShell> {
           _Sidebar(
             items: items,
             selectedIndex: selectedIndex,
-            isExpanded: isDesktop ? _isExpanded : false,
+            isExpanded: isDesktop && _isExpanded,
             onToggle: isDesktop
                 ? () => setState(() => _isExpanded = !_isExpanded)
                 : null,

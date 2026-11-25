@@ -1,6 +1,6 @@
+import 'package:data_table_2/data_table_2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:data_table_2/data_table_2.dart';
 import 'package:techwareafricaadimn/core/widgets/common.dart';
 import 'package:techwareafricaadimn/core/widgets/empty_states.dart';
 import 'package:techwareafricaadimn/data/models/models.dart';
@@ -149,8 +149,8 @@ class _ClientsPageState extends ConsumerState<ClientsPage> {
                       columns: const [
                         DataColumn2(label: Text('Client'), size: ColumnSize.L),
                         DataColumn2(label: Text('Slug'), size: ColumnSize.S),
-                        DataColumn2(label: Text('Email'), size: ColumnSize.M),
-                        DataColumn2(label: Text('Phone'), size: ColumnSize.M),
+                        DataColumn2(label: Text('Email')),
+                        DataColumn2(label: Text('Phone')),
                         DataColumn2(label: Text('Country'), size: ColumnSize.S),
                         DataColumn2(label: Text('Status'), size: ColumnSize.S),
                         DataColumn2(
@@ -379,7 +379,7 @@ class _ClientsPageState extends ConsumerState<ClientsPage> {
     final phoneController = TextEditingController();
     final addressController = TextEditingController();
     final countryController = TextEditingController();
-    bool isActive = true;
+    var isActive = true;
 
     final result = await showDialog<bool>(
       context: context,
@@ -414,8 +414,8 @@ class _ClientsPageState extends ConsumerState<ClientsPage> {
                             // Auto-generate slug from name
                             slugController.text = value
                                 .toLowerCase()
-                                .replaceAll(RegExp(r'[^a-z0-9]'), '_')
-                                .replaceAll(RegExp(r'_+'), '_');
+                                .replaceAll(RegExp('[^a-z0-9]'), '_')
+                                .replaceAll(RegExp('_+'), '_');
                           },
                         ),
                       ),
@@ -514,7 +514,7 @@ class _ClientsPageState extends ConsumerState<ClientsPage> {
       ),
     );
 
-    if (result == true && mounted) {
+    if ((result ?? false) && mounted) {
       if (nameController.text.isEmpty || slugController.text.isEmpty) {
         _showSnackBar('Name and Slug are required', isError: true);
         return;
@@ -555,7 +555,7 @@ class _ClientsPageState extends ConsumerState<ClientsPage> {
     final phoneController = TextEditingController(text: client.phone);
     final addressController = TextEditingController(text: client.address);
     final countryController = TextEditingController(text: client.country);
-    bool isActive = client.isActive;
+    var isActive = client.isActive;
 
     final result = await showDialog<bool>(
       context: context,
@@ -678,7 +678,7 @@ class _ClientsPageState extends ConsumerState<ClientsPage> {
       ),
     );
 
-    if (result == true && mounted) {
+    if ((result ?? false) && mounted) {
       final updated = await notifier.updateClient(
         id: client.id,
         name: nameController.text != client.name ? nameController.text : null,
@@ -791,7 +791,7 @@ class _ClientsPageState extends ConsumerState<ClientsPage> {
       ),
     );
 
-    if (result == true && mounted) {
+    if ((result ?? false) && mounted) {
       final success = await notifier.deleteClient(client.id);
 
       if (success) {

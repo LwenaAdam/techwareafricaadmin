@@ -65,7 +65,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
           // Left side - Branding (desktop only)
           if (isDesktop)
             Expanded(
-              child: Container(
+              child: ColoredBox(
                 color: AppColors.primary,
                 child: Center(
                   child: Column(
@@ -166,7 +166,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            'Enter your email address and we\'ll send you a link to reset your password.',
+                            "Enter your email address and we'll send you a link to reset your password.",
                             style: theme.textTheme.bodyLarge?.copyWith(
                               color: theme.colorScheme.onSurfaceVariant,
                             ),

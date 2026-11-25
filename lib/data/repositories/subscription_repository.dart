@@ -176,8 +176,9 @@ class SubscriptionRepository {
 
       if (planType != null) updates['plan_type'] = planType;
       if (status != null) updates['status'] = status;
-      if (expiresAt != null)
+      if (expiresAt != null) {
         updates['expires_at'] = expiresAt.toIso8601String();
+      }
       if (metadata != null) updates['metadata'] = metadata;
 
       final response = await _supabase

@@ -154,13 +154,13 @@ class _ProfileTab extends ConsumerWidget {
                 const Divider(),
                 _SettingRow(
                   label: 'Role',
-                  value: user?.role?.toUpperCase() ?? 'ADMIN',
+                  value: user?.role.toUpperCase() ?? 'ADMIN',
                 ),
                 const Divider(),
                 _SettingRow(
                   label: 'Status',
-                  value: user?.isActive == true ? 'Active' : 'Inactive',
-                  valueColor: user?.isActive == true
+                  value: user?.isActive ?? false ? 'Active' : 'Inactive',
+                  valueColor: user?.isActive ?? false
                       ? Colors.green
                       : Colors.red,
                 ),
@@ -177,7 +177,7 @@ class _ProfileTab extends ConsumerWidget {
     final nameController = TextEditingController(text: user?.fullName);
     final emailController = TextEditingController(text: user?.email);
 
-    showDialog(
+    showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Edit Profile'),
@@ -224,7 +224,7 @@ class _ProfileTab extends ConsumerWidget {
   }
 
   void _showChangePasswordDialog(BuildContext context) {
-    showDialog(
+    showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Change Password'),
@@ -683,7 +683,7 @@ class _SystemTab extends ConsumerWidget {
   }
 
   void _showInviteAdminDialog(BuildContext context) {
-    showDialog(
+    showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Invite Admin'),
@@ -874,17 +874,17 @@ class _AboutTab extends StatelessWidget {
 
 /// Setting row widget
 class _SettingRow extends StatelessWidget {
-  final String label;
-  final String value;
-  final bool canCopy;
-  final Color? valueColor;
-
   const _SettingRow({
     required this.label,
     required this.value,
     this.canCopy = false,
     this.valueColor,
   });
+
+  final String label;
+  final String value;
+  final bool canCopy;
+  final Color? valueColor;
 
   @override
   Widget build(BuildContext context) {
@@ -926,15 +926,15 @@ class _SettingRow extends StatelessWidget {
 
 /// Color swatch widget
 class _ColorSwatch extends StatelessWidget {
-  final String label;
-  final Color color;
-  final String hexCode;
-
   const _ColorSwatch({
     required this.label,
     required this.color,
     required this.hexCode,
   });
+
+  final String label;
+  final Color color;
+  final String hexCode;
 
   @override
   Widget build(BuildContext context) {
@@ -971,17 +971,17 @@ class _ColorSwatch extends StatelessWidget {
 
 /// Session row widget
 class _SessionRow extends StatelessWidget {
-  final String device;
-  final String location;
-  final String lastActive;
-  final bool isCurrent;
-
   const _SessionRow({
     required this.device,
     required this.location,
     required this.lastActive,
     required this.isCurrent,
   });
+
+  final String device;
+  final String location;
+  final String lastActive;
+  final bool isCurrent;
 
   @override
   Widget build(BuildContext context) {
@@ -1025,15 +1025,15 @@ class _SessionRow extends StatelessWidget {
 
 /// API key row widget
 class _ApiKeyRow extends StatelessWidget {
-  final String name;
-  final String lastUsed;
-  final bool isActive;
-
   const _ApiKeyRow({
     required this.name,
     required this.lastUsed,
     required this.isActive,
   });
+
+  final String name;
+  final String lastUsed;
+  final bool isActive;
 
   @override
   Widget build(BuildContext context) {
@@ -1074,15 +1074,15 @@ class _ApiKeyRow extends StatelessWidget {
 
 /// Status row widget
 class _StatusRow extends StatelessWidget {
-  final String label;
-  final String status;
-  final bool isHealthy;
-
   const _StatusRow({
     required this.label,
     required this.status,
     required this.isHealthy,
   });
+
+  final String label;
+  final String status;
+  final bool isHealthy;
 
   @override
   Widget build(BuildContext context) {

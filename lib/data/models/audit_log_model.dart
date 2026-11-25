@@ -36,15 +36,12 @@ enum AuditEntityType {
 /// Audit log model
 @freezed
 class AuditLogModel with _$AuditLogModel {
-  const AuditLogModel._();
 
   const factory AuditLogModel({
     required String id,
-    @JsonKey(name: 'user_id') String? userId,
+    required String action, @JsonKey(name: 'entity_type') required String entityType, @JsonKey(name: 'created_at') required DateTime createdAt, @JsonKey(name: 'user_id') String? userId,
     @JsonKey(name: 'user_name') String? userName,
     @JsonKey(name: 'user_email') String? userEmail,
-    required String action,
-    @JsonKey(name: 'entity_type') required String entityType,
     @JsonKey(name: 'entity_id') String? entityId,
     @JsonKey(name: 'entity_name') String? entityName,
     String? description,
@@ -53,8 +50,8 @@ class AuditLogModel with _$AuditLogModel {
     @JsonKey(name: 'ip_address') String? ipAddress,
     @JsonKey(name: 'user_agent') String? userAgent,
     Map<String, dynamic>? metadata,
-    @JsonKey(name: 'created_at') required DateTime createdAt,
   }) = _AuditLogModel;
+  const AuditLogModel._();
 
   factory AuditLogModel.fromJson(Map<String, dynamic> json) =>
       _$AuditLogModelFromJson(json);

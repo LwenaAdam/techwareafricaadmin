@@ -52,6 +52,10 @@ class Permissions {
   static const String logsView = 'logs.view';
   static const String logsExport = 'logs.export';
 
+  // SMS Gateway Pro
+  static const String smsGatewayView = 'sms_gateway.view';
+  static const String smsGatewayManage = 'sms_gateway.manage';
+
   // Super Admin Only
   static const String superAdminAccess = 'super_admin.access';
 }
@@ -120,6 +124,8 @@ class RolePermissions {
     Permissions.settingsManage,
     Permissions.logsView,
     Permissions.logsExport,
+    Permissions.smsGatewayView,
+    Permissions.smsGatewayManage,
   ];
 
   static const List<String> supportPermissions = [
@@ -129,6 +135,7 @@ class RolePermissions {
     Permissions.usersView,
     Permissions.subscriptionsView,
     Permissions.logsView,
+    Permissions.smsGatewayView,
   ];
 
   static const List<String> billingPermissions = [

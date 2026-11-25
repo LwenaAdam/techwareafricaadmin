@@ -157,7 +157,7 @@ class NotificationRepository {
     await createNotification(
       title: 'Subscription Expiring Soon',
       message:
-          '$clientName\'s $productName subscription expires in $daysRemaining days',
+          "$clientName's $productName subscription expires in $daysRemaining days",
       type: type,
       priority: priority,
       entityType: 'subscription',
@@ -180,7 +180,6 @@ class NotificationRepository {
       message: message,
       type: type,
       priority: 'high',
-      userId: null, // null = visible to all
       actionUrl: actionUrl,
     );
   }

@@ -17,14 +17,14 @@ class UserNotifier extends StateNotifier<AsyncValue<UserModel?>> {
   void _init() {
     final authState = _ref.read(authProvider);
     authState.whenOrNull(
-      authenticated: (userId) => loadUser(userId),
+      authenticated: loadUser,
       unauthenticated: () => state = const AsyncValue.data(null),
     );
 
     // Listen to auth changes
     _ref.listen(authProvider, (previous, next) {
       next.whenOrNull(
-        authenticated: (userId) => loadUser(userId),
+        authenticated: loadUser,
         unauthenticated: () => state = const AsyncValue.data(null),
       );
     });

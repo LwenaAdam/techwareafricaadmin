@@ -1,6 +1,6 @@
+import 'package:data_table_2/data_table_2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:data_table_2/data_table_2.dart';
 import 'package:techwareafricaadimn/core/widgets/common.dart';
 import 'package:techwareafricaadimn/core/widgets/empty_states.dart';
 import 'package:techwareafricaadimn/data/models/models.dart';
@@ -183,8 +183,8 @@ class _SubscriptionsPageState extends ConsumerState<SubscriptionsPage> {
                         ),
                       ),
                       columns: const [
-                        DataColumn2(label: Text('Product'), size: ColumnSize.M),
-                        DataColumn2(label: Text('Client'), size: ColumnSize.M),
+                        DataColumn2(label: Text('Product')),
+                        DataColumn2(label: Text('Client')),
                         DataColumn2(label: Text('Plan'), size: ColumnSize.S),
                         DataColumn2(label: Text('Status'), size: ColumnSize.S),
                         DataColumn2(label: Text('Started'), size: ColumnSize.S),
@@ -435,7 +435,7 @@ class _SubscriptionsPageState extends ConsumerState<SubscriptionsPage> {
     final now = DateTime.now();
     final daysUntilExpiry = expiresAt.difference(now).inDays;
 
-    Color textColor = colorScheme.onSurface;
+    var textColor = colorScheme.onSurface;
     IconData? icon;
 
     if (daysUntilExpiry < 0) {
@@ -476,8 +476,8 @@ class _SubscriptionsPageState extends ConsumerState<SubscriptionsPage> {
   ) async {
     String? selectedProductId;
     String? selectedClientId;
-    String selectedPlan = 'basic';
-    DateTime expiresAt = DateTime.now().add(const Duration(days: 365));
+    var selectedPlan = 'basic';
+    var expiresAt = DateTime.now().add(const Duration(days: 365));
 
     final plans = ['basic', 'premium', 'enterprise'];
 
@@ -587,7 +587,7 @@ class _SubscriptionsPageState extends ConsumerState<SubscriptionsPage> {
       ),
     );
 
-    if (result == true && mounted) {
+    if ((result ?? false) && mounted) {
       if (selectedProductId == null || selectedClientId == null) {
         _showSnackBar('Product and Client are required', isError: true);
         return;
@@ -618,8 +618,8 @@ class _SubscriptionsPageState extends ConsumerState<SubscriptionsPage> {
     SubscriptionNotifier notifier,
     SubscriptionModel subscription,
   ) async {
-    DateTime newExpiresAt = DateTime.now().add(const Duration(days: 365));
-    String newPlan = subscription.planType;
+    var newExpiresAt = DateTime.now().add(const Duration(days: 365));
+    var newPlan = subscription.planType;
     final plans = ['basic', 'premium', 'enterprise'];
 
     final result = await showDialog<bool>(
@@ -693,7 +693,7 @@ class _SubscriptionsPageState extends ConsumerState<SubscriptionsPage> {
       ),
     );
 
-    if (result == true && mounted) {
+    if ((result ?? false) && mounted) {
       final updated = await notifier.renewSubscription(
         id: subscription.id,
         newExpiresAt: newExpiresAt,
@@ -750,7 +750,7 @@ class _SubscriptionsPageState extends ConsumerState<SubscriptionsPage> {
       ),
     );
 
-    if (result == true && mounted) {
+    if ((result ?? false) && mounted) {
       final updated = await notifier.cancelSubscription(subscription.id);
 
       if (updated != null) {
@@ -816,7 +816,7 @@ class _SubscriptionsPageState extends ConsumerState<SubscriptionsPage> {
       ),
     );
 
-    if (result == true && mounted) {
+    if ((result ?? false) && mounted) {
       final success = await notifier.deleteSubscription(subscription.id);
 
       if (success) {

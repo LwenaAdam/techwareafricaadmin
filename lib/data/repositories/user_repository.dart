@@ -9,6 +9,59 @@ class UserRepository {
 
   final SupabaseService _supabase;
 
+  /// Fetch product IDs that a user has access to from client_product_access
+  Future<List<String>> _getProductAccessForUser(String userId) async {
+    try {
+      final response = await _supabase
+          .from('client_product_access')
+          .select('product_id')
+          .eq('user_id', userId);
+
+      return (response as List<dynamic>)
+          .map((e) => (e as Map<String, dynamic>)['product_id'] as String)
+          .toList();
+    } catch (e) {
+      print('Error fetching product access for user $userId: $e');
+      return []; // Return empty on error, don't break user loading
+    }
+  }
+
+  /// Fetch product access for multiple users at once (batch optimization)
+  Future<Map<String, List<String>>> _getProductAccessForUsers(
+    List<String> userIds,
+  ) async {
+    if (userIds.isEmpty) return {};
+
+    try {
+      final response = await _supabase
+          .from('client_product_access')
+          .select('user_id, product_id')
+          .inFilter('user_id', userIds);
+
+      final accessMap = <String, List<String>>{};
+      for (final row in (response as List<dynamic>).cast<Map<String, dynamic>>()) {
+        final userId = row['user_id'] as String;
+        final productId = row['product_id'] as String;
+        accessMap.putIfAbsent(userId, () => []).add(productId);
+      }
+      return accessMap;
+    } catch (e) {
+      print('Error fetching batch product access: $e');
+      return {};
+    }
+  }
+
+  /// Enrich a single user map with product access
+  Map<String, dynamic> _enrichUserWithProducts(
+    Map<String, dynamic> userData,
+    List<String> productIds,
+  ) {
+    return {
+      ...userData,
+      'allowedProducts': productIds,
+    };
+  }
+
   /// Get all users
   Future<List<UserModel>> getUsers({bool onlyActive = false}) async {
     try {
@@ -19,10 +72,20 @@ class UserRepository {
       }
 
       final response = await query.order('created_at', ascending: false);
+      final users = (response as List<dynamic>).cast<Map<String, dynamic>>();
 
-      return (response as List)
-          .map((e) => UserModel.fromJson(e as Map<String, dynamic>))
-          .toList();
+      // Get all user IDs and batch fetch product access
+      final userIds = users.map((u) => u['id'] as String).toList();
+      final productAccessMap = await _getProductAccessForUsers(userIds);
+
+      // Enrich each user with their product access
+      return users.map((userData) {
+        final userId = userData['id'] as String;
+        final products = productAccessMap[userId] ?? [];
+        return UserModel.fromJson(
+          _enrichUserWithProducts(userData, products),
+        );
+      }).toList();
     } catch (e) {
       print('Error fetching users: $e');
       rethrow;
@@ -38,7 +101,12 @@ class UserRepository {
           .eq('id', id)
           .single();
 
-      return UserModel.fromJson(response);
+      // Fetch product access for this user
+      final productIds = await _getProductAccessForUser(id);
+
+      return UserModel.fromJson(
+        _enrichUserWithProducts(response, productIds),
+      );
     } catch (e) {
       print('Error fetching user: $e');
       rethrow;
@@ -55,7 +123,14 @@ class UserRepository {
           .maybeSingle();
 
       if (response == null) return null;
-      return UserModel.fromJson(response);
+
+      // Fetch product access for this user
+      final userId = response['id'] as String;
+      final productIds = await _getProductAccessForUser(userId);
+
+      return UserModel.fromJson(
+        _enrichUserWithProducts(response, productIds),
+      );
     } catch (e) {
       print('Error fetching user by email: $e');
       rethrow;
@@ -71,9 +146,19 @@ class UserRepository {
           .eq('role', role)
           .order('created_at', ascending: false);
 
-      return (response as List)
-          .map((e) => UserModel.fromJson(e as Map<String, dynamic>))
-          .toList();
+      final users = (response as List<dynamic>).cast<Map<String, dynamic>>();
+
+      // Batch fetch product access for all users
+      final userIds = users.map((u) => u['id'] as String).toList();
+      final productAccessMap = await _getProductAccessForUsers(userIds);
+
+      return users.map((userData) {
+        final userId = userData['id'] as String;
+        final products = productAccessMap[userId] ?? [];
+        return UserModel.fromJson(
+          _enrichUserWithProducts(userData, products),
+        );
+      }).toList();
     } catch (e) {
       print('Error fetching users by role: $e');
       rethrow;
@@ -89,9 +174,19 @@ class UserRepository {
           .eq('client_id', clientId)
           .order('created_at', ascending: false);
 
-      return (response as List)
-          .map((e) => UserModel.fromJson(e as Map<String, dynamic>))
-          .toList();
+      final users = (response as List<dynamic>).cast<Map<String, dynamic>>();
+
+      // Batch fetch product access for all users
+      final userIds = users.map((u) => u['id'] as String).toList();
+      final productAccessMap = await _getProductAccessForUsers(userIds);
+
+      return users.map((userData) {
+        final userId = userData['id'] as String;
+        final products = productAccessMap[userId] ?? [];
+        return UserModel.fromJson(
+          _enrichUserWithProducts(userData, products),
+        );
+      }).toList();
     } catch (e) {
       print('Error fetching client users: $e');
       rethrow;
@@ -176,8 +271,9 @@ class UserRepository {
       if (clientId != null) updates['client_id'] = clientId;
       if (avatarUrl != null) updates['avatar_url'] = avatarUrl;
       if (permissions != null) updates['permissions'] = permissions;
-      if (allowedProducts != null)
+      if (allowedProducts != null) {
         updates['allowed_products'] = allowedProducts;
+      }
       if (isActive != null) updates['is_active'] = isActive;
 
       final response = await _supabase
@@ -232,9 +328,19 @@ class UserRepository {
           )
           .order('email');
 
-      return (response as List)
-          .map((e) => UserModel.fromJson(e as Map<String, dynamic>))
-          .toList();
+      final users = (response as List<dynamic>).cast<Map<String, dynamic>>();
+
+      // Batch fetch product access for all users
+      final userIds = users.map((u) => u['id'] as String).toList();
+      final productAccessMap = await _getProductAccessForUsers(userIds);
+
+      return users.map((userData) {
+        final userId = userData['id'] as String;
+        final products = productAccessMap[userId] ?? [];
+        return UserModel.fromJson(
+          _enrichUserWithProducts(userData, products),
+        );
+      }).toList();
     } catch (e) {
       print('Error searching users: $e');
       rethrow;

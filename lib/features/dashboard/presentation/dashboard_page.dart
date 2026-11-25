@@ -52,7 +52,7 @@ class DashboardPage extends ConsumerWidget {
               // Header
               PageHeader(
                 title: 'Welcome back, ${user?.displayName ?? 'Admin'}!',
-                subtitle: 'Here\'s what\'s happening with your business today.',
+                subtitle: "Here's what's happening with your business today.",
               ),
               const SizedBox(height: 24),
 

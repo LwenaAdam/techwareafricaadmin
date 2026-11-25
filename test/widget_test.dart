@@ -8,7 +8,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('App smoke test', (WidgetTester tester) async {
+  testWidgets('App smoke test', (tester) async {
     // TODO: Add proper integration tests for the app
     // This test is a placeholder to ensure the test framework is working
     expect(true, isTrue);

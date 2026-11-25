@@ -30,16 +30,16 @@ final auditLogCountProvider = FutureProvider<int>((ref) async {
 
 /// Audit logs notifier for managing audit log state
 class AuditLogsNotifier extends StateNotifier<AsyncValue<List<AuditLogModel>>> {
+  AuditLogsNotifier(this._repository, this._ref)
+    : super(const AsyncValue.loading()) {
+    loadLogs();
+  }
+
   final AuditLogRepository _repository;
   final Ref _ref;
   int _currentPage = 0;
   static const int _pageSize = 50;
   bool _hasMore = true;
-
-  AuditLogsNotifier(this._repository, this._ref)
-    : super(const AsyncValue.loading()) {
-    loadLogs();
-  }
 
   bool get hasMore => _hasMore;
   int get currentPage => _currentPage;
@@ -53,8 +53,6 @@ class AuditLogsNotifier extends StateNotifier<AsyncValue<List<AuditLogModel>>> {
       final filter = _ref.read(auditLogFilterProvider);
       final logs = await _repository.getAuditLogs(
         filter: filter,
-        limit: _pageSize,
-        offset: 0,
       );
       _hasMore = logs.length >= _pageSize;
       state = AsyncValue.data(logs);
@@ -73,7 +71,6 @@ class AuditLogsNotifier extends StateNotifier<AsyncValue<List<AuditLogModel>>> {
       final filter = _ref.read(auditLogFilterProvider);
       final newLogs = await _repository.getAuditLogs(
         filter: filter,
-        limit: _pageSize,
         offset: _currentPage * _pageSize,
       );
 

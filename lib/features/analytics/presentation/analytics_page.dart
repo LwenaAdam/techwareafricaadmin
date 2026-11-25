@@ -152,7 +152,7 @@ class _AnalyticsPageState extends ConsumerState<AnalyticsPage>
   }
 
   void _showExportDialog(BuildContext context) {
-    showDialog(
+    showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Export Report'),
@@ -196,9 +196,9 @@ class _AnalyticsPageState extends ConsumerState<AnalyticsPage>
 
 /// Growth analytics tab
 class _GrowthTab extends StatelessWidget {
-  final GrowthAnalytics growth;
-
   const _GrowthTab({required this.growth});
+
+  final GrowthAnalytics growth;
 
   @override
   Widget build(BuildContext context) {
@@ -260,12 +260,6 @@ class _GrowthTab extends StatelessWidget {
 
 /// Growth summary card
 class _GrowthCard extends StatelessWidget {
-  final String title;
-  final String value;
-  final IconData icon;
-  final Color color;
-  final bool isPositive;
-
   const _GrowthCard({
     required this.title,
     required this.value,
@@ -273,6 +267,12 @@ class _GrowthCard extends StatelessWidget {
     required this.color,
     required this.isPositive,
   });
+
+  final String title;
+  final String value;
+  final IconData icon;
+  final Color color;
+  final bool isPositive;
 
   @override
   Widget build(BuildContext context) {
@@ -324,9 +324,9 @@ class _GrowthCard extends StatelessWidget {
 
 /// Growth line chart
 class _GrowthLineChart extends StatelessWidget {
-  final GrowthAnalytics growth;
-
   const _GrowthLineChart({required this.growth});
+
+  final GrowthAnalytics growth;
 
   @override
   Widget build(BuildContext context) {
@@ -341,7 +341,6 @@ class _GrowthLineChart extends StatelessWidget {
       child: LineChart(
         LineChartData(
           gridData: FlGridData(
-            show: true,
             drawVerticalLine: false,
             horizontalInterval: 1,
             getDrawingHorizontalLine: (value) => FlLine(
@@ -380,10 +379,10 @@ class _GrowthLineChart extends StatelessWidget {
               ),
             ),
             topTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
+              
             ),
             rightTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
+              
             ),
           ),
           borderData: FlBorderData(show: false),
@@ -430,7 +429,6 @@ class _GrowthLineChart extends StatelessWidget {
       barWidth: 3,
       isStrokeCapRound: true,
       dotData: FlDotData(
-        show: true,
         getDotPainter: (spot, percent, barData, index) => FlDotCirclePainter(
           radius: 4,
           color: color,
@@ -445,9 +443,9 @@ class _GrowthLineChart extends StatelessWidget {
 
 /// Usage analytics tab
 class _UsageTab extends StatelessWidget {
-  final UsageAnalytics usage;
-
   const _UsageTab({required this.usage});
+
+  final UsageAnalytics usage;
 
   @override
   Widget build(BuildContext context) {
@@ -524,17 +522,17 @@ class _UsageTab extends StatelessWidget {
 
 /// Usage summary card
 class _UsageCard extends StatelessWidget {
-  final String title;
-  final String value;
-  final IconData icon;
-  final Color color;
-
   const _UsageCard({
     required this.title,
     required this.value,
     required this.icon,
     required this.color,
   });
+
+  final String title;
+  final String value;
+  final IconData icon;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -575,9 +573,9 @@ class _UsageCard extends StatelessWidget {
 
 /// Usage bar chart
 class _UsageBarChart extends StatelessWidget {
-  final UsageAnalytics usage;
-
   const _UsageBarChart({required this.usage});
+
+  final UsageAnalytics usage;
 
   @override
   Widget build(BuildContext context) {
@@ -590,7 +588,6 @@ class _UsageBarChart extends StatelessWidget {
       child: BarChart(
         BarChartData(
           gridData: FlGridData(
-            show: true,
             drawVerticalLine: false,
             horizontalInterval: 100,
             getDrawingHorizontalLine: (value) => FlLine(
@@ -606,7 +603,7 @@ class _UsageBarChart extends StatelessWidget {
                   final index = value.toInt();
                   if (index >= 0 &&
                       index < usage.apiCalls.length &&
-                      index % 2 == 0) {
+                      index.isEven) {
                     return Padding(
                       padding: const EdgeInsets.only(top: 8),
                       child: Text(
@@ -631,10 +628,10 @@ class _UsageBarChart extends StatelessWidget {
               ),
             ),
             topTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
+              
             ),
             rightTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
+              
             ),
           ),
           borderData: FlBorderData(show: false),
@@ -671,9 +668,9 @@ class _UsageBarChart extends StatelessWidget {
 
 /// Login activity chart
 class _LoginActivityChart extends StatelessWidget {
-  final List<AnalyticsDataPoint> loginData;
-
   const _LoginActivityChart({required this.loginData});
+
+  final List<AnalyticsDataPoint> loginData;
 
   @override
   Widget build(BuildContext context) {
@@ -686,7 +683,6 @@ class _LoginActivityChart extends StatelessWidget {
       child: LineChart(
         LineChartData(
           gridData: FlGridData(
-            show: true,
             drawVerticalLine: false,
             getDrawingHorizontalLine: (value) => FlLine(
               color: Theme.of(context).dividerColor.withOpacity(0.3),
@@ -726,10 +722,10 @@ class _LoginActivityChart extends StatelessWidget {
               ),
             ),
             topTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
+              
             ),
             rightTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
+              
             ),
           ),
           borderData: FlBorderData(show: false),
@@ -759,14 +755,14 @@ class _LoginActivityChart extends StatelessWidget {
 
 /// Revenue analytics tab
 class _RevenueTab extends StatelessWidget {
+  const _RevenueTab({required this.revenue, required this.productStats});
+
   final RevenueAnalytics revenue;
   final List<ProductUsageStats> productStats;
 
-  const _RevenueTab({required this.revenue, required this.productStats});
-
   @override
   Widget build(BuildContext context) {
-    final currencyFormat = NumberFormat.currency(symbol: '\$');
+    final currencyFormat = NumberFormat.currency(symbol: r'$');
 
     return SingleChildScrollView(
       child: Column(
@@ -859,17 +855,17 @@ class _RevenueTab extends StatelessWidget {
 
 /// Revenue summary card
 class _RevenueCard extends StatelessWidget {
-  final String title;
-  final String value;
-  final IconData icon;
-  final Color color;
-
   const _RevenueCard({
     required this.title,
     required this.value,
     required this.icon,
     required this.color,
   });
+
+  final String title;
+  final String value;
+  final IconData icon;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -911,9 +907,9 @@ class _RevenueCard extends StatelessWidget {
 
 /// Revenue line chart
 class _RevenueLineChart extends StatelessWidget {
-  final List<AnalyticsDataPoint> revenueData;
-
   const _RevenueLineChart({required this.revenueData});
+
+  final List<AnalyticsDataPoint> revenueData;
 
   @override
   Widget build(BuildContext context) {
@@ -926,7 +922,6 @@ class _RevenueLineChart extends StatelessWidget {
       child: LineChart(
         LineChartData(
           gridData: FlGridData(
-            show: true,
             drawVerticalLine: false,
             getDrawingHorizontalLine: (value) => FlLine(
               color: Theme.of(context).dividerColor.withOpacity(0.3),
@@ -964,10 +959,10 @@ class _RevenueLineChart extends StatelessWidget {
               ),
             ),
             topTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
+              
             ),
             rightTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
+              
             ),
           ),
           borderData: FlBorderData(show: false),
@@ -982,16 +977,7 @@ class _RevenueLineChart extends StatelessWidget {
               color: Colors.green,
               barWidth: 3,
               isStrokeCapRound: true,
-              dotData: FlDotData(
-                show: true,
-                getDotPainter: (spot, percent, barData, index) =>
-                    FlDotCirclePainter(
-                      radius: 4,
-                      color: Colors.green,
-                      strokeWidth: 2,
-                      strokeColor: Colors.white,
-                    ),
-              ),
+              dotData: const FlDotData(show: false),
               belowBarData: BarAreaData(
                 show: true,
                 gradient: LinearGradient(
@@ -999,7 +985,7 @@ class _RevenueLineChart extends StatelessWidget {
                   end: Alignment.bottomCenter,
                   colors: [
                     Colors.green.withOpacity(0.3),
-                    Colors.green.withOpacity(0.0),
+                    Colors.green.withOpacity(0),
                   ],
                 ),
               ),
@@ -1013,9 +999,9 @@ class _RevenueLineChart extends StatelessWidget {
 
 /// Revenue pie chart by plan
 class _RevenuePieChart extends StatelessWidget {
-  final Map<String, double> revenueByPlan;
-
   const _RevenuePieChart({required this.revenueByPlan});
+
+  final Map<String, double> revenueByPlan;
 
   @override
   Widget build(BuildContext context) {
@@ -1084,13 +1070,13 @@ class _RevenuePieChart extends StatelessWidget {
 
 /// Product revenue row
 class _ProductRevenueRow extends StatelessWidget {
-  final ProductUsageStats product;
-
   const _ProductRevenueRow({required this.product});
+
+  final ProductUsageStats product;
 
   @override
   Widget build(BuildContext context) {
-    final currencyFormat = NumberFormat.currency(symbol: '\$');
+    final currencyFormat = NumberFormat.currency(symbol: r'$');
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),

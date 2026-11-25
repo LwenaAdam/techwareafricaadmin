@@ -103,7 +103,6 @@ class _AuditLogsPageState extends ConsumerState<AuditLogsPage> {
                     ),
                     items: [
                       const DropdownMenuItem(
-                        value: null,
                         child: Text('All Actions'),
                       ),
                       ...repository.getActionTypes().map(
@@ -132,7 +131,6 @@ class _AuditLogsPageState extends ConsumerState<AuditLogsPage> {
                     ),
                     items: [
                       const DropdownMenuItem(
-                        value: null,
                         child: Text('All Types'),
                       ),
                       ...repository.getEntityTypes().map(
@@ -226,16 +224,16 @@ class _AuditLogsPageState extends ConsumerState<AuditLogsPage> {
                       minWidth: 900,
                       columns: const [
                         DataColumn2(label: Text('Time'), size: ColumnSize.S),
-                        DataColumn2(label: Text('User'), size: ColumnSize.M),
+                        DataColumn2(label: Text('User')),
                         DataColumn2(label: Text('Action'), size: ColumnSize.S),
-                        DataColumn2(label: Text('Entity'), size: ColumnSize.M),
+                        DataColumn2(label: Text('Entity')),
                         DataColumn2(
                           label: Text('Description'),
                           size: ColumnSize.L,
                         ),
                         DataColumn2(label: Text('Details'), size: ColumnSize.S),
                       ],
-                      rows: logs.map((log) => _buildLogRow(log)).toList(),
+                      rows: logs.map(_buildLogRow).toList(),
                     ),
                   );
                 },
@@ -399,7 +397,7 @@ class _AuditLogsPageState extends ConsumerState<AuditLogsPage> {
   }
 
   void _showLogDetails(BuildContext context, AuditLogModel log) {
-    showDialog(
+    showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
         title: Row(
@@ -503,10 +501,10 @@ class _AuditLogsPageState extends ConsumerState<AuditLogsPage> {
 
 /// Detail row widget
 class _DetailRow extends StatelessWidget {
+  const _DetailRow({required this.label, required this.value});
+
   final String label;
   final String value;
-
-  const _DetailRow({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -538,9 +536,9 @@ class _DetailRow extends StatelessWidget {
 
 /// Action badge widget
 class _ActionBadge extends StatelessWidget {
-  final AuditAction action;
-
   const _ActionBadge({required this.action});
+
+  final AuditAction action;
 
   @override
   Widget build(BuildContext context) {
@@ -629,9 +627,9 @@ class _ActionBadge extends StatelessWidget {
 
 /// Entity type badge widget
 class _EntityTypeBadge extends StatelessWidget {
-  final AuditEntityType entityType;
-
   const _EntityTypeBadge({required this.entityType});
+
+  final AuditEntityType entityType;
 
   @override
   Widget build(BuildContext context) {

@@ -12,13 +12,12 @@ enum NotificationPriority { low, medium, high, critical }
 /// Notification model
 @freezed
 class NotificationModel with _$NotificationModel {
-  const NotificationModel._();
 
   const factory NotificationModel({
     required String id,
     required String title,
     required String message,
-    @Default('info') String type,
+    @JsonKey(name: 'created_at') required DateTime createdAt, @Default('info') String type,
     @Default('medium') String priority,
     @JsonKey(name: 'is_read') @Default(false) bool isRead,
     @JsonKey(name: 'is_dismissed') @Default(false) bool isDismissed,
@@ -29,8 +28,8 @@ class NotificationModel with _$NotificationModel {
     @JsonKey(name: 'user_id') String? userId,
     Map<String, dynamic>? metadata,
     @JsonKey(name: 'expires_at') DateTime? expiresAt,
-    @JsonKey(name: 'created_at') required DateTime createdAt,
   }) = _NotificationModel;
+  const NotificationModel._();
 
   factory NotificationModel.fromJson(Map<String, dynamic> json) =>
       _$NotificationModelFromJson(json);

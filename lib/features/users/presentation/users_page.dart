@@ -1,6 +1,6 @@
+import 'package:data_table_2/data_table_2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:data_table_2/data_table_2.dart';
 import 'package:techwareafricaadimn/core/widgets/common.dart';
 import 'package:techwareafricaadimn/core/widgets/empty_states.dart';
 import 'package:techwareafricaadimn/data/models/models.dart';
@@ -175,7 +175,6 @@ class _UsersPageState extends ConsumerState<UsersPage> {
                         DataColumn2(label: Text('Status'), size: ColumnSize.S),
                         DataColumn2(
                           label: Text('Last Login'),
-                          size: ColumnSize.M,
                         ),
                         DataColumn2(
                           label: Text('Actions'),
@@ -460,10 +459,10 @@ class _UsersPageState extends ConsumerState<UsersPage> {
     final firstNameController = TextEditingController();
     final lastNameController = TextEditingController();
     final phoneController = TextEditingController();
-    String selectedRole = 'user';
+    var selectedRole = 'user';
     String? selectedClientId;
-    List<String> selectedProducts = [];
-    bool isActive = true;
+    final selectedProducts = <String>[];
+    var isActive = true;
 
     final result = await showDialog<bool>(
       context: context,
@@ -560,7 +559,7 @@ class _UsersPageState extends ConsumerState<UsersPage> {
                     ),
                     hint: const Text('Select a client'),
                     items: [
-                      const DropdownMenuItem(value: null, child: Text('None')),
+                      const DropdownMenuItem(child: Text('None')),
                       ...clients.map(
                         (c) =>
                             DropdownMenuItem(value: c.id, child: Text(c.name)),
@@ -624,7 +623,7 @@ class _UsersPageState extends ConsumerState<UsersPage> {
       ),
     );
 
-    if (result == true && mounted) {
+    if ((result ?? false) && mounted) {
       if (emailController.text.isEmpty) {
         _showSnackBar('Email is required', isError: true);
         return;
@@ -669,10 +668,10 @@ class _UsersPageState extends ConsumerState<UsersPage> {
     final firstNameController = TextEditingController(text: user.firstName);
     final lastNameController = TextEditingController(text: user.lastName);
     final phoneController = TextEditingController(text: user.phone);
-    String selectedRole = user.role;
-    String? selectedClientId = user.clientId;
-    List<String> selectedProducts = List.from(user.allowedProducts);
-    bool isActive = user.isActive;
+    var selectedRole = user.role;
+    var selectedClientId = user.clientId;
+    final selectedProducts = List<String>.from(user.allowedProducts);
+    var isActive = user.isActive;
 
     final result = await showDialog<bool>(
       context: context,
@@ -766,7 +765,7 @@ class _UsersPageState extends ConsumerState<UsersPage> {
                       prefixIcon: Icon(Icons.business),
                     ),
                     items: [
-                      const DropdownMenuItem(value: null, child: Text('None')),
+                      const DropdownMenuItem(child: Text('None')),
                       ...clients.map(
                         (c) =>
                             DropdownMenuItem(value: c.id, child: Text(c.name)),
@@ -830,7 +829,7 @@ class _UsersPageState extends ConsumerState<UsersPage> {
       ),
     );
 
-    if (result == true && mounted) {
+    if ((result ?? false) && mounted) {
       final updated = await notifier.updateUser(
         id: user.id,
         email: emailController.text != user.email ? emailController.text : null,
@@ -937,7 +936,7 @@ class _UsersPageState extends ConsumerState<UsersPage> {
       ),
     );
 
-    if (result == true && mounted) {
+    if ((result ?? false) && mounted) {
       final success = await notifier.deleteUser(user.id);
 
       if (success) {

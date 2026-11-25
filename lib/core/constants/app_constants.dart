@@ -25,9 +25,9 @@ class AppConstants {
         'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6amdkZXFmbXhrbXBtYWR0YnBiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDkyOTk3NjQsImV4cCI6MjA2NDg3NTc2NH0.NTEzbvVCQ_vNTJPS5bFPSOm5XNRjUrFpSUPEWQDm434',
   );
 
-  /// (Optional) Service role key – DO NOT use on client apps
-  static const String supabaseServiceRoleKey =
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6amdkZXFmbXhrbXBtYWR0YnBiIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc0OTI5OTc2NCwiZXhwIjoyMDY0ODc1NzY0fQ.qSYxP0YdMYjxEepJgDKZZfMXhNz_8p0TvT8xfN1N3Vc';
+  /// ⚠️ NEVER expose service role key in client code!
+  /// Service role keys should ONLY be used in secure server environments.
+  /// This Flutter app should use the anon key + RLS policies for security.
 
   // =========================
   // Supabase APIs
@@ -36,15 +36,6 @@ class AppConstants {
   static const String graphqlUrl = '$supabaseUrl/graphql/v1';
   static const String functionsUrl = '$supabaseUrl/functions/v1';
   static const String storageUrl = '$supabaseUrl/storage/v1';
-
-  // =========================
-  // LOCAL DEVELOPMENT (Commented out - switch if needed)
-  // =========================
-  // static const String supabaseUrl = 'http://127.0.0.1:54321';
-  // static const String supabaseAnonKey =
-  //     'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH';
-  // static const String supabaseServiceRoleKey =
-  //     'sb_secret_N7UND0UgjKTVK-Uodkm0Hg_xSvEMPvz';
 
   static const String storageRegion = 'local';
 

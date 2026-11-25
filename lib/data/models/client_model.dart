@@ -9,14 +9,11 @@ class ClientModel with _$ClientModel {
     required String id,
     required String name,
     required String slug,
-    String? email,
+    @JsonKey(name: 'owner_id') required String ownerId, @JsonKey(name: 'created_at') required DateTime createdAt, @JsonKey(name: 'updated_at') required DateTime updatedAt, String? email,
     String? phone,
     String? address,
     String? country,
-    @JsonKey(name: 'owner_id') required String ownerId,
     @Default(true) bool isActive,
-    @JsonKey(name: 'created_at') required DateTime createdAt,
-    @JsonKey(name: 'updated_at') required DateTime updatedAt,
     Map<String, dynamic>? metadata,
   }) = _ClientModel;
 

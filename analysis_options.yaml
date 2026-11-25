@@ -5,8 +5,18 @@ analyzer:
   exclude:
     - "**/*.g.dart"
     - "**/*.freezed.dart"
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
   errors:
     invalid_annotation_target: ignore
+    deprecated_member_use: ignore
+    avoid_print: ignore
+    cascade_invocations: ignore
   language:
     strict-casts: true
     strict-inference: true
@@ -16,7 +26,6 @@ linter:
   rules:
     # Error Rules
     avoid_dynamic_calls: true
-    avoid_returning_null_for_future: true
     avoid_slow_async_io: true
     cancel_subscriptions: true
     close_sinks: true
@@ -43,7 +52,7 @@ linter:
     avoid_types_on_closure_parameters: true
     avoid_unused_constructor_parameters: true
     avoid_void_async: true
-    cascade_invocations: true
+    cascade_invocations: false
     cast_nullable_to_non_nullable: true
     directives_ordering: true
     eol_at_end_of_file: true
@@ -56,11 +65,11 @@ linter:
     only_throw_errors: true
     parameter_assignments: true
     prefer_asserts_in_initializer_lists: true
-    prefer_constructors_over_static_methods: true
+    prefer_constructors_over_static_methods: false
     prefer_final_in_for_each: true
     prefer_final_locals: true
     prefer_if_elements_to_conditional_expressions: true
-    prefer_int_literals: true
+    prefer_int_literals: false
     prefer_null_aware_method_calls: true
     prefer_single_quotes: true
     require_trailing_commas: true

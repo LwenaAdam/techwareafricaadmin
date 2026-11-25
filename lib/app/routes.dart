@@ -2,19 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:techwareafricaadimn/app/shell.dart';
-import 'package:techwareafricaadimn/features/auth/presentation/login_page.dart';
-import 'package:techwareafricaadimn/features/auth/presentation/forgot_password_page.dart';
-import 'package:techwareafricaadimn/features/dashboard/presentation/dashboard_page.dart';
-import 'package:techwareafricaadimn/features/products/presentation/products_page.dart';
-import 'package:techwareafricaadimn/features/clients/presentation/clients_page.dart';
-import 'package:techwareafricaadimn/features/users/presentation/users_page.dart';
-import 'package:techwareafricaadimn/features/subscriptions/presentation/subscriptions_page.dart';
+import 'package:techwareafricaadimn/data/models/auth_state.dart';
 import 'package:techwareafricaadimn/features/analytics/presentation/analytics_page.dart';
 import 'package:techwareafricaadimn/features/audit_logs/presentation/audit_logs_page.dart';
+import 'package:techwareafricaadimn/features/auth/presentation/forgot_password_page.dart';
+import 'package:techwareafricaadimn/features/auth/presentation/login_page.dart';
+import 'package:techwareafricaadimn/features/clients/presentation/clients_page.dart';
+import 'package:techwareafricaadimn/features/dashboard/presentation/dashboard_page.dart';
 import 'package:techwareafricaadimn/features/notifications/presentation/notifications_page.dart';
+import 'package:techwareafricaadimn/features/products/presentation/products_page.dart';
 import 'package:techwareafricaadimn/features/settings/presentation/settings_page.dart';
+import 'package:techwareafricaadimn/features/sms_gateway/presentation/sms_gateway_admin_page.dart';
+import 'package:techwareafricaadimn/features/subscriptions/presentation/subscriptions_page.dart';
+import 'package:techwareafricaadimn/features/users/presentation/users_page.dart';
 import 'package:techwareafricaadimn/state/auth_provider.dart';
-import 'package:techwareafricaadimn/data/models/auth_state.dart';
 
 /// Route names
 class Routes {
@@ -28,6 +29,7 @@ class Routes {
   static const String users = '/users';
   static const String subscriptions = '/subscriptions';
   static const String analytics = '/analytics';
+  static const String smsGateway = '/sms-gateway';
   static const String auditLogs = '/audit-logs';
   static const String notifications = '/notifications';
   static const String settings = '/settings';
@@ -116,6 +118,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             name: 'analytics',
             pageBuilder: (context, state) =>
                 const NoTransitionPage(child: AnalyticsPage()),
+          ),
+          GoRoute(
+            path: Routes.smsGateway,
+            name: 'smsGateway',
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: SmsGatewayAdminPage()),
           ),
           GoRoute(
             path: Routes.auditLogs,

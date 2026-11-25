@@ -67,7 +67,7 @@ final expiringSubscriptionsProvider =
 final subscriptionsExpiringSoonProvider =
     FutureProvider<List<SubscriptionModel>>((ref) async {
       final repository = ref.watch(subscriptionRepositoryProvider);
-      return repository.getExpiringSubscriptions(withinDays: 30);
+      return repository.getExpiringSubscriptions();
     });
 
 /// Provider for a specific subscription (with parameter)

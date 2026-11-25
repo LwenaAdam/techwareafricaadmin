@@ -40,13 +40,13 @@ final notificationPreferencesProvider = FutureProvider<NotificationPreferences>(
 /// Notifications notifier for managing notification state
 class NotificationsNotifier
     extends StateNotifier<AsyncValue<List<NotificationModel>>> {
-  final NotificationRepository _repository;
-  final Ref _ref;
-
   NotificationsNotifier(this._repository, this._ref)
     : super(const AsyncValue.loading()) {
     loadNotifications();
   }
+
+  final NotificationRepository _repository;
+  final Ref _ref;
 
   Future<void> loadNotifications() async {
     state = const AsyncValue.loading();
@@ -175,12 +175,12 @@ final notificationsNotifierProvider =
 /// Notification preferences notifier
 class NotificationPreferencesNotifier
     extends StateNotifier<AsyncValue<NotificationPreferences>> {
-  final NotificationRepository _repository;
-
   NotificationPreferencesNotifier(this._repository)
     : super(const AsyncValue.loading()) {
     loadPreferences();
   }
+
+  final NotificationRepository _repository;
 
   Future<void> loadPreferences() async {
     state = const AsyncValue.loading();
